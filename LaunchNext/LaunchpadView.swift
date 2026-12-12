@@ -343,11 +343,16 @@ struct LaunchpadView: View {
          }
     }
 
-    private var launchpadEventBoundView: some View {
+    private var settingsSheetContent: some View {
+        let direction: LayoutDirection = appStore.isRightToLeftLanguage ? .rightToLeft : .leftToRight
+        return SettingsView(appStore: appStore)
+            .environment(\.layoutDirection, direction)
+    }
+
+    private var launchpadSheetBoundView: some View {
         launchpadBaseView
         .sheet(isPresented: $appStore.isSetting) {
-            SettingsView(appStore: appStore)
-                .environment(\.layoutDirection, appStore.isRightToLeftLanguage ? .rightToLeft : .leftToRight)
+            settingsSheetContent
         }
         .onChange(of: appStore.followScrollPagingEnabled) { _, _ in
             if scrollState.followOffset != 0 || scrollState.accumulatedX != 0 || scrollState.isUserSwiping {
@@ -374,6 +379,10 @@ struct LaunchpadView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: appStore.showFPSOverlay)
+    }
+
+    private var launchpadEventBoundView: some View {
+        launchpadSheetBoundView
          .onChange(of: appStore.items) {
              clampSelectionAndPageToResults()
           }

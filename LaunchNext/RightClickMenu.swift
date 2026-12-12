@@ -165,9 +165,7 @@ private func makeAppKitContextMenu(
                 item.image = descriptor.role == .destructive
                     ? redMenuSymbolImage(named: symbolName)
                     : NSImage(systemSymbolName: symbolName, accessibilityDescription: title)
-                if #available(macOS 27.0, *) {
-                    item.preferredImageVisibility = .visible
-                }
+                // preferredImageVisibility (macOS 27 SDK) omitted: built with Xcode 26.
             }
             if descriptor.role == .destructive {
                 item.attributedTitle = NSAttributedString(
