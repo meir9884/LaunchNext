@@ -381,7 +381,7 @@ struct LaunchpadView: View {
         .animation(.easeInOut(duration: 0.2), value: appStore.showFPSOverlay)
     }
 
-    private var launchpadEventBoundView: some View {
+    private var launchpadEventBoundViewA: some View {
         launchpadSheetBoundView
          .onChange(of: appStore.items) {
              clampSelectionAndPageToResults()
@@ -402,6 +402,10 @@ struct LaunchpadView: View {
              appStore.layoutRevealRequest = nil
              handleControllerCommand(command)
          }
+    }
+
+    private var launchpadEventBoundViewB: some View {
+        launchpadEventBoundViewA
          .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.activeSpaceDidChangeNotification)) { _ in
              WallpaperDiagnostics.record("context.spaceChanged")
              refreshBackgroundImage(reason: .contextChecked)
@@ -448,6 +452,10 @@ struct LaunchpadView: View {
              refreshBackgroundImage(reason: .settingsChanged)
          }
 
+    }
+
+    private var launchpadEventBoundView: some View {
+        launchpadEventBoundViewB
            .onAppear {
               if !appStore.shouldShowOnboarding {
                   appStore.performInitialScanIfNeeded()
