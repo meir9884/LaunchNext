@@ -22,6 +22,11 @@ jobs:
           sudo xcode-select -s "$NEWEST"
           xcodebuild -version
 
+      - name: Build SwiftUpdater
+        run: |
+          cd UpdaterScripts/SwiftUpdater
+          swift build --configuration release --product SwiftUpdater
+
       - name: Build (unsigned, arm64)
         run: |
           set -euo pipefail
