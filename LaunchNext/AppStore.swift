@@ -6123,6 +6123,8 @@ final class AppStore: ObservableObject {
         }
     }
 
+    var isRightToLeftLanguage: Bool { resolvedLanguage == .hebrew }
+
     private var resolvedLanguage: AppLanguage {
         preferredLanguage == .system ? AppLanguage.resolveSystemDefault() : preferredLanguage
     }

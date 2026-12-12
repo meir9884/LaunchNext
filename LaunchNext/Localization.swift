@@ -17,6 +17,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case vietnamese = "vi"
     case portugueseBrazil = "pt-BR"
     case polish = "pl"
+    case hebrew = "he"
 
     var id: String { rawValue }
 
@@ -44,6 +45,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         if lower.hasPrefix("vi") { return .vietnamese }
         if lower.hasPrefix("pt") { return .portugueseBrazil }
         if lower.hasPrefix("pl") { return .polish }
+        if lower.hasPrefix("he") || lower.hasPrefix("iw") { return .hebrew }
         return .english
     }
 }
@@ -8230,6 +8232,7 @@ final class LocalizationManager {
             builder[language, default: [:]].merge(strings) { _, new in new }
         }
 
+        builder[.hebrew] = hebrewTranslations
         translations = builder
     }
 
@@ -8276,6 +8279,8 @@ final class LocalizationManager {
             return "Português (Brasil)"
         case .polish:
             return "Polski"
+        case .hebrew:
+            return "עברית"
         }
     }
 }

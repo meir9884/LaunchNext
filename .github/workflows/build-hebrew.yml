@@ -1,0 +1,42 @@
+name: Build Hebrew LaunchNext
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [hebrew]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Build (unsigned, arm64)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project LaunchNext.xcodeproj \
+            -scheme LaunchNext \
+            -configuration Release \
+            -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -80
+
+      - name: Ad-hoc sign and zip
+        run: |
+          set -euo pipefail
+          APP=build/Build/Products/Release/LaunchNext.app
+          codesign --force --deep --sign - "$APP"
+          ditto -c -k --keepParent "$APP" LaunchNext-he.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaunchNext-he
+          path: LaunchNext-he.zip

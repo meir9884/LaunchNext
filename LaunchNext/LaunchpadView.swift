@@ -347,6 +347,7 @@ struct LaunchpadView: View {
         launchpadBaseView
         .sheet(isPresented: $appStore.isSetting) {
             SettingsView(appStore: appStore)
+                .environment(\.layoutDirection, appStore.isRightToLeftLanguage ? .rightToLeft : .leftToRight)
         }
         .onChange(of: appStore.followScrollPagingEnabled) { _, _ in
             if scrollState.followOffset != 0 || scrollState.accumulatedX != 0 || scrollState.isUserSwiping {
